@@ -12,16 +12,16 @@ cask "awaylock" do
 
   app "awaylock.app"
 
-  # The app is not notarized by Apple; remove the quarantine flag so it opens directly
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/awaylock.app"],
-        must_succeed: false
-  end
-
   zap trash: [
     "~/Library/Application Support/app.awaylock.AwayLock",
     "~/Library/Application Support/app.awaylock.awaylock",
     "~/Library/Preferences/com.awaylock.app.plist",
   ]
+
+  caveats <<~EOS
+    awaylock is not notarized by Apple yet, so macOS blocks it the first time.
+    Open it once, then click Open Anyway in System Settings > Privacy & Security,
+    or run:
+      xattr -dr com.apple.quarantine #{appdir}/awaylock.app
+  EOS
 end
