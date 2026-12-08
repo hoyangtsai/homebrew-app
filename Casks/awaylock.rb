@@ -1,27 +1,27 @@
 cask "awaylock" do
-  version "0.2.0"
-  sha256 "e1bc71198eb1bde5e021586becaaf47243a63f5d47dae3980201ac5e482eeb4e"
+  version "0.2.1"
+  sha256 "9eb1ad95331140ccf2a4d341bb43dc3520bd04d44cfeb59136bd0d5d513d581e"
 
-  url "https://github.com/hoyangtsai/awaylock/releases/download/v#{version}/awaylock-#{version}-arm64.zip"
-  name "awaylock"
+  url "https://github.com/hoyangtsai/Awaylock/releases/download/v#{version}/awaylock-#{version}-arm64.zip"
+  name "Awaylock"
   desc "Menu bar app that locks your Mac when your phone or watch walks away"
-  homepage "https://github.com/hoyangtsai/awaylock"
+  homepage "https://github.com/hoyangtsai/Awaylock"
 
   depends_on arch: :arm64
   depends_on macos: :ventura
 
-  app "awaylock.app"
+  app "Awaylock.app"
+
+  # The app is not notarized by Apple; remove the quarantine flag so it opens directly
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Awaylock.app"],
+        must_succeed: false
+  end
 
   zap trash: [
     "~/Library/Application Support/app.awaylock.AwayLock",
     "~/Library/Application Support/app.awaylock.awaylock",
     "~/Library/Preferences/com.awaylock.app.plist",
   ]
-
-  caveats <<~EOS
-    awaylock is not notarized by Apple yet, so macOS blocks it the first time.
-    Open it once, then click Open Anyway in System Settings > Privacy & Security,
-    or run:
-      xattr -dr com.apple.quarantine #{appdir}/awaylock.app
-  EOS
 end
