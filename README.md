@@ -28,15 +28,11 @@ brew install --cask hoyangtsai/tap/setpiece
 
 | App | Description | Requires |
 | --- | --- | --- |
-| [awaylock](https://github.com/hoyangtsai/awaylock) | Menu bar app that locks your Mac when your phone or watch walks away | Apple silicon, macOS 13 Ventura or later |
+| [Awaylock](https://github.com/hoyangtsai/Awaylock) | Menu bar app that locks your Mac when your phone or watch walks away | Apple silicon, macOS 13 Ventura or later |
 | [Setpiece](https://github.com/hoyangtsai/Setpiece) | Menu bar app that saves and restores window layouts as scenes | Apple silicon, macOS 15 Sequoia or later |
 
-awaylock is not notarized by Apple yet, so macOS blocks it the first time it opens.
-Open it once, then click **Open Anyway** in System Settings › Privacy & Security, or run:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/awaylock.app
-```
+Awaylock is not notarized by Apple. Its cask removes the macOS quarantine flag after
+installing, so it opens without the "Apple could not verify" prompt.
 
 ## Moving from hoyangtsai/app
 
