@@ -1,6 +1,6 @@
 cask "awaylock" do
-  version "0.2.1"
-  sha256 "9eb1ad95331140ccf2a4d341bb43dc3520bd04d44cfeb59136bd0d5d513d581e"
+  version "0.2.2"
+  sha256 "b5a207f60e75ca26dcd5ccf25654dcddebfe81352f953581066f3322ae500929"
 
   url "https://github.com/hoyangtsai/Awaylock/releases/download/v#{version}/awaylock-#{version}-arm64.zip"
   name "Awaylock"
